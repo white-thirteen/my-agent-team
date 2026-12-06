@@ -16,7 +16,7 @@
 
 | 工具 | 命令 | 无头 | 只读写法 | 只读 | 选模型 | 备注 |
 |---|---|---|---|---|---|---|
-| DeepSeek Harness | `dsh` | `dsh --profile headless "<任务>"`（可简写 `dsh headless`，`-` 读 stdin） | `--permission-mode read-only --approval-policy never` | 系统级（Windows 用 `pwsh-sandbox` + `fs-sandbox`） | 没有参数，在 profile 的 `cordis.patch.yml` 或 `--patch` 中改 `agent-default-model` | 0.2.2-rc.5 核对；内置预设 `read-only` / `workspace-write`（默认）/ `danger-full-access`；`--approval-policy never` 仅关审批弹窗，必须与 `--permission-mode read-only` 合用才只读；支持 `--json`、`--session-id <id>`、`--add-dir <path>`、`--from-default-profile <name>`、`--patch <path>` |
+| DeepSeek Harness | `dsh` | `dsh --profile headless "<任务>"`（可简写 `dsh headless`，`-` 读 stdin） | `--permission-mode read-only --approval-policy never` | 系统级（Windows 用 `pwsh-sandbox` + `fs-sandbox`） | 没有参数，在 profile 的 `cordis.patch.yml` 或 `--patch` 中改 `agent-default-model` | 0.2.2-rc.5 核对；内置预设 `read-only` / `workspace-write`（默认）/ `danger-full-access`；`--approval-policy never` 仅关审批弹窗，必须与 `--permission-mode read-only` 合用才只读；支持 `--json`、`--session-id <id>`、`--add-dir <path>`、`--from-default-profile <name>`、`--patch <path>`；Windows 只读沙箱下内部 `pwsh` 可能报 `0xC0000142`，只读活宜派纯文件/代码/文档分析（`read`/`glob`/`grep`）；走账号路由需在 `headless/cordis.patch.yml` 开启 `authorization`、`credentials`、`deepseek-account` |
 | Kimi Code | `kimi` | `kimi -p "<任务>"` | 无 | 没有 | `-m` | `-p` 会强制全自动执行，和 `--plan` 同用直接报错 |
 | MiniMax Code | `mcode` | `mcode exec "<任务>"` | 无 | 没有 | `--model provider/model` | `--permission off` 是全部放行，不是只读 |
 | Qwen Code | `qwen` | `qwen -p "<任务>"` | `--approval-mode plan` | 工具级 | `-m` | `--sandbox` 是容器隔离，不是只读 |
