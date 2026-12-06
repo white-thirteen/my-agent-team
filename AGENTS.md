@@ -1,8 +1,8 @@
 # Agent 维护约定
 
-这个仓库存放 Nagi Studio 的 agent skills，内容会公开。
+这个仓库是个人多 Agent 协作 skill 仓库（基于 `nagi-studio/skills` 精简维护），仅保留 `team` 与 `setup-team`。
 
-`python3 scripts/check.py` 查所有能机器检查的规矩：目录结构、frontmatter、`agents/openai.yaml`、plugin.json 和中英文 README 的登记、相对链接、500 行上限，以及本地路径、邮箱、token。提交前它必须通过；clone 后跑一次 `git config core.hooksPath .githooks`，提交时就会自动跑。
+`python scripts/check.py` 查所有能机器检查的规矩：目录结构、frontmatter、`agents/openai.yaml`、`README.md` 的登记、相对链接、500 行上限，以及本地路径、邮箱、token。提交前它必须通过；clone 后跑一次 `git config core.hooksPath .githooks`，提交时就会自动跑。
 
 脚本查不了的，靠你判断：
 

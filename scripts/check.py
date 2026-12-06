@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Checks every skill against the repo's mechanical rules. Run before committing: python3 scripts/check.py"""
 
-import json
 import re
 import sys
 from pathlib import Path
@@ -37,14 +36,12 @@ def frontmatter(text: str) -> dict[str, str] | None:
 skills = sorted(
     p.parent for p in (REPO / "skills").glob("*/*/SKILL.md") if "deprecated" not in p.parts
 )
-plugin = json.loads((REPO / ".claude-plugin/plugin.json").read_text())
-listed = {s.removeprefix("./") for s in plugin.get("skills", [])}
-readmes = {name: (REPO / name).read_text() for name in ("README.md", "README.en.md")}
+readme = (REPO / "README.md").read_text(encoding="utf-8")
 
 for d in skills:
     rel = d.relative_to(REPO).as_posix()
     md = d / "SKILL.md"
-    text = md.read_text()
+    text = md.read_text(encoding="utf-8")
     fm = frontmatter(text)
     if fm is None:
         err(md, "缺 frontmatter")
@@ -64,26 +61,19 @@ for d in skills:
     if not yaml.exists():
         err(d, "缺 agents/openai.yaml")
     else:
-        y = yaml.read_text()
+        y = yaml.read_text(encoding="utf-8")
         for key in ("interface:", "display_name:", "short_description:"):
             if key not in y:
                 err(yaml, f"缺 {key.rstrip(':')}")
-    if rel not in listed:
-        err(d, "没登记进 .claude-plugin/plugin.json 的 skills")
-    for name, body in readmes.items():
-        if f"](./{rel})" not in body:
-            err(d, f"{name} 里没有指向 ./{rel} 的一行")
-
-for s in sorted(listed):
-    if not (REPO / s / "SKILL.md").exists():
-        errors.append(f".claude-plugin/plugin.json: {s} 不存在")
+    if f"](./{rel})" not in readme:
+        err(d, f"README.md 里没有指向 ./{rel} 的一行")
 
 for f in sorted(REPO.rglob("*")):
     if not f.is_file() or ".git" in f.parts or f.suffix not in {".md", ".yaml", ".yml", ".json", ".sh", ".py"}:
         continue
     if f == Path(__file__).resolve():
         continue
-    for n, line in enumerate(f.read_text(errors="ignore").splitlines(), 1):
+    for n, line in enumerate(f.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
         for pat, what in PRIVATE:
             if pat.search(line):
                 err(f, f"第 {n} 行像是{what}")
