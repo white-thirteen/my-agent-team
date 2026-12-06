@@ -57,6 +57,15 @@ for d in skills:
     for link in re.findall(r"\]\(([^)#\s]+)\)", text):
         if not re.match(r"[a-z]+:", link) and not (d / link).resolve().exists():
             err(md, f"链接指向不存在的文件：{link}")
+    refs_dir = d / "references"
+    if refs_dir.is_dir():
+        for ref_md in sorted(refs_dir.rglob("*.md")):
+            ref_text = ref_md.read_text(encoding="utf-8")
+            if ref_text.count("\n") > MAX_LINES:
+                err(ref_md, f"超过 {MAX_LINES} 行，需精简或拆分")
+            for link in re.findall(r"\]\(([^)#\s]+)\)", ref_text):
+                if not re.match(r"[a-z]+:", link) and not (ref_md.parent / link).resolve().exists():
+                    err(ref_md, f"链接指向不存在的文件：{link}")
     yaml = d / "agents/openai.yaml"
     if not yaml.exists():
         err(d, "缺 agents/openai.yaml")
@@ -69,7 +78,7 @@ for d in skills:
         err(d, f"README.md 里没有指向 ./{rel} 的一行")
 
 for f in sorted(REPO.rglob("*")):
-    if not f.is_file() or ".git" in f.parts or f.suffix not in {".md", ".yaml", ".yml", ".json", ".sh", ".py"}:
+    if not f.is_file() or ".git" in f.parts or f.suffix not in {".md", ".yaml", ".yml", ".json", ".sh", ".py", ".ps1"}:
         continue
     if f == Path(__file__).resolve():
         continue

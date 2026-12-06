@@ -1,6 +1,6 @@
 ---
 name: setup-team
-description: 建或改 team 派活用的模型表：带用户查本机工具、问订阅和每家长短、打分、试跑派活命令，写成每个新对话自动加载的设置文件。用于 /setup-team、建模型表、改模型表、set up team。
+description: 建或改 team 派活用的模型表：带用户查本机工具、问订阅和每家长短、打分、试跑派活命令，写成设置文件（由宿主自动加载或派活前读取）。用于 /setup-team、建模型表、改模型表、set up team。
 ---
 
 # 建 team 的模型表

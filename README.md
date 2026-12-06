@@ -25,6 +25,8 @@ npx skills@latest add white-thirteen/my-agent-team -g
 
 安装完成后重启当前 Agent 会话，并在新会话中运行 `/setup-team` 生成个人模型表。
 
+> **成对安装说明**：`team` 与 `setup-team` 必须成对安装到同一父目录下。`setup-team` 通过相对路径 `../team/references/clis.md` 引用 CLI 清单，请勿单独只安装 `setup-team`。
+
 ## 更新方法
 
 仓库有新版本时，可单独更新已安装的 Skill：
@@ -44,7 +46,12 @@ npx skills@latest update setup-team -g
 python scripts/check.py
 ```
 
-Unix/macOS 本地开发可通过 `./scripts/link-skills.sh` 将仓库内 Skill 软链到各 Agent 全局目录。更多维护约定见 [AGENTS.md](./AGENTS.md)。
+本地开发链接脚本（默认保护已有普通目录，不静默覆盖）：
+
+- **Windows（PowerShell 5.1，使用 Junction）**：`powershell -ExecutionPolicy Bypass -File scripts/link-skills.ps1`（支持 `-DryRun` 预演、`-Backup` 备份已有普通目录后再替换、`-TargetDirs` 指定目标目录）。
+- **Unix / macOS**：`./scripts/link-skills.sh`（支持 `--backup` 备份已有非软链目录后再替换、`--dry-run` 预演）。
+
+更多维护约定见 [AGENTS.md](./AGENTS.md)。
 
 ## 来源与许可证
 
